@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý đèn LED quảng cáo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="authView" class="auth" hidden>
+    <h1>Đèn LED quảng cáo</h1>
+    <form id="authForm">
+      <label>Tên đăng nhập <input name="username" autocomplete="username" required></label>
+      <label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" value="login">Đăng nhập</button>
+      <button value="register">Đăng ký tài khoản mới</button>
+    </form>
+  </main>
+
+  <div id="appView" hidden>
+    <header>
+      <strong>Đèn LED quảng cáo</strong>
+      <span id="who"></span>
+      <button id="logout">Đăng xuất</button>
+    </header>
+    <main>
+      <section>
+        <h2>Biển quảng cáo</h2>
+        <div id="boards"></div>
+        <form id="addBoard" class="row">
+          <input name="device_code" placeholder="Mã thiết bị, ví dụ LED_003" aria-label="Mã thiết bị" required>
+          <input name="name" placeholder="Tên biển" aria-label="Tên biển" maxlength="50" required>
+          <button class="primary">Thêm đèn</button>
+        </form>
+      </section>
+      <section id="adminView" hidden>
+        <h2>Người dùng</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Tài khoản</th><th>Quyền</th><th>Số đèn</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody id="users"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Khuôn cho một đèn; app.js nhân bản khuôn này cho từng đèn -->
+  <template id="boardTpl">
+    <article>
+      <div class="head"><h3></h3><span class="status"></span></div>
+      <p class="meta"></p>
+      <p class="led"></p>
+      <form>
+        <label>Nội dung mới <input name="message" maxlength="120" required></label>
+        <div class="row">
+          <label>Tốc độ chạy (1-10) <input name="scroll_speed" type="number" min="1" max="10" required></label>
+          <label>Độ sáng (0-15) <input name="brightness" type="number" min="0" max="15" required></label>
+        </div>
+        <button class="primary">Gửi lên đèn</button>
+        <button type="button" class="del">Xóa đèn</button>
+      </form>
+      <details><summary>Cấu hình cho ESP32</summary><pre></pre></details>
+    </article>
+  </template>
+
+  <p id="toast" role="status" hidden></p>
+  <script src="app.js"></script>
+</body>
+</html>
